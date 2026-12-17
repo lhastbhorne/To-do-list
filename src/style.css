@@ -1,0 +1,396 @@
+
+/* =================================
+   1. DESIGN SYSTEM & RESET
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --background: #f7f6f2;
+  --surface: #ffffff;
+  --sidebar: #172f29;
+  --sidebar-light: #24443b;
+  --primary: #e87945;
+  --primary-hover: #d96532;
+  --text: #202a26;
+  --muted: #89918c;
+  --border: #e9e9e3;
+  --green: #34745b;
+  --soft-green: #e9f2ec;
+  --soft-orange: #fff0e8;
+  --radius: 14px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--background);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* =================================
+   2. HEADER
+================================= */
+
+header {
+  background: var(--background);
+  padding: 28px 5%;
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+header h1::before {
+  content: '';
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  background: var(--primary);
+  border-radius: 3px;
+  margin-right: 11px;
+}
+
+/* =================================
+   3. APP LAYOUT
+================================= */
+
+.app-container {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  min-height: calc(100vh - 85px);
+}
+
+/* =================================
+   4. SIDEBAR
+================================= */
+
+aside {
+  background: var(--sidebar);
+  color: white;
+  padding: 35px 22px;
+}
+
+
+/* Project navigation */
+
+#projects-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.project-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  border-radius: 9px;
+  transition: background 0.2s ease;
+}
+
+#projects-nav .project-select {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: #c2d0c9;
+  text-align: left;
+  border: none;
+  padding: 13px 15px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+#projects-nav .project-select::before {
+  content: "◈";
+  margin-right: 12px;
+  color: #a2b9a9;
+}
+
+#projects-nav .project-select:hover {
+  background: #24443b;
+  color: white;
+}
+
+#projects-nav .project-delete {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #a9b9b0;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+#projects-nav .project-delete:hover:not(:disabled) {
+  background: #563b35;
+  color: #ff9b7a;
+}
+
+#projects-nav .project-delete:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+
+/* =================================
+   5. MAIN CONTENT
+================================= */
+
+#main-content {
+  padding: 45px 6%;
+  min-width: 0;
+}
+
+#main-content > p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 25px 0;
+}
+
+/* =================================
+   6. TODO FORM
+================================= */
+
+#todo-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  max-width: 850px;
+  background: var(--surface);
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 35px;
+  box-shadow: 0 5px 20px rgba(30, 45, 35, 0.035);
+}
+
+#todo-form::before {
+  content: 'CREATE A NEW TASK';
+  grid-column: 1 / -1;
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  color: var(--green);
+  margin-bottom: 5px;
+}
+
+#todo-form input,
+#todo-form textarea,
+#todo-form select {
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fafaf8;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+#todo-form textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+#todo-form input:focus,
+#todo-form textarea:focus,
+#todo-form select:focus {
+  border-color: var(--green);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(52, 116, 91, 0.09);
+}
+
+#todo-form button {
+  grid-column: 1 / -1;
+}
+
+/* =================================
+   7. PROJECT FORM
+================================= */
+
+#projects-nav form input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+#projects-nav form button,
+#todo-form button {
+ background: var(--primary);
+  color: white;
+  border: none;
+  padding: 13px 18px;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+  align-self: flex-start;
+  transition: 0.2s ease;
+}
+
+#projects-nav form button:hover,
+#todo-form button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+/* =================================
+   8. TODO CARDS
+================================= */
+
+#main-content > div {
+  background: var(--surface);
+  max-width: 850px;
+  padding: 23px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 15px;
+  position: relative;
+  transition: 0.2s ease;
+}
+
+#main-content > div:hover {
+  border-color: #d4ddd5;
+  box-shadow: 0 8px 25px rgba(30, 45, 35, 0.045);
+  transform: translateY(-2px);
+}
+
+#main-content > div h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  margin-bottom: 13px;
+}
+
+#main-content > div p {
+  color: #78827b;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 5px;
+}
+
+/* =================================
+   9. TODO ACTION BUTTONS
+================================= */
+
+#main-content > div button {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 7px;
+  margin: 14px 8px 0 0;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#main-content > div button[data-action="toggle"] {
+  background: var(--soft-green);
+  color: var(--green);
+}
+
+#main-content > div button[data-action="delete"] {
+  background: var(--soft-orange);
+  color: #c35d35;
+}
+
+#main-content > div button:hover {
+  filter: brightness(0.96);
+}
+
+/* =================================
+   10. COMPLETED TASKS
+================================= */
+
+#main-content > div.completed {
+  background: #f4f7f3;
+  border-color: #dce8dd;
+}
+
+#main-content > div.completed h3 {
+  text-decoration: line-through;
+  color: #89958c;
+}
+
+#main-content > div.completed button[data-action="toggle"] {
+  background: var(--green);
+  color: white;
+}
+
+/* =================================
+   11. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 750px) {
+  .app-container {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    padding: 22px 6%;
+  }
+
+  aside {
+    padding: 20px;
+  }
+
+  #projects-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #projects-nav form {
+    grid-column: 1 / -1;
+  }
+
+  #main-content {
+    padding: 28px 5%;
+  }
+}
+
+@media (max-width: 480px) {
+  #todo-form {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  #todo-form::before,
+  #todo-form button {
+    grid-column: 1;
+  }
+
+  #projects-nav {
+    grid-template-columns: 1fr;
+  }
+
+  #main-content > div {
+    padding: 18px;
+  }
+}
